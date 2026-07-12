@@ -1,0 +1,267 @@
+/* AI 划词翻译 — content UI (all under #ait-root) */
+#ait-root {
+  all: initial;
+  position: fixed;
+  z-index: 2147483646;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0f172a;
+  pointer-events: none;
+}
+
+#ait-root * {
+  box-sizing: border-box;
+}
+
+#ait-root .ait-icon-btn,
+#ait-root .ait-panel {
+  pointer-events: auto;
+}
+
+/* Floating translate icon */
+#ait-root .ait-icon-btn {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #3b82f6, #2563eb);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4), 0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  padding: 0;
+}
+
+#ait-root .ait-icon-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+}
+
+#ait-root .ait-icon-btn:active {
+  transform: scale(0.96);
+}
+
+#ait-root .ait-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Result panel */
+#ait-root .ait-panel {
+  position: fixed;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(420px, 70vh);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: ait-in 0.16s ease-out;
+}
+
+@keyframes ait-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#ait-root .ait-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+#ait-root .ait-panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#ait-root .ait-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#ait-root .ait-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#ait-root .ait-icon-action {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+  padding: 0;
+}
+
+#ait-root .ait-icon-action:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+#ait-root .ait-icon-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+#ait-root .ait-panel-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 64px;
+}
+
+#ait-root .ait-source {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+  max-height: 4.5em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+#ait-root .ait-result {
+  font-size: 14px;
+  color: #0f172a;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+}
+
+#ait-root .ait-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+#ait-root .ait-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: ait-spin 0.7s linear infinite;
+}
+
+@keyframes ait-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#ait-root .ait-error {
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+#ait-root .ait-error a,
+#ait-root .ait-link-btn {
+  color: #2563eb;
+  cursor: pointer;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  font: inherit;
+  padding: 0;
+}
+
+#ait-root .ait-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  background: #fafbfc;
+}
+
+#ait-root .ait-footer-hint {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+#ait-root .ait-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+#ait-root .ait-btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+#ait-root .ait-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+#ait-root .ait-btn-ghost {
+  background: transparent;
+  color: #475569;
+}
+
+#ait-root .ait-btn-ghost:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+#ait-root .ait-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  pointer-events: none;
+  animation: ait-in 0.15s ease-out;
+  z-index: 2147483647;
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 划词翻译 · 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-inner">
+          <img src="../../icons/icon48.png" width="40" height="40" alt="" />
+          <div>
+            <h1>AI 划词翻译</h1>
+            <p>对接 DeepSeek API，在任意网页划词即可翻译</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <form id="settingsForm" class="card">
+          <h2>API 配置</h2>
+          <p class="hint">
+            在
+            <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer"
+              >DeepSeek 开放平台</a
+            >
+            创建并复制 API Key。Key 仅保存在本地浏览器同步存储中。
+          </p>
+
+          <label class="field">
+            <span class="label">API Key <em>*</em></span>
+            <div class="input-row">
+              <input
+                type="password"
+                id="apiKey"
+                name="apiKey"
+                placeholder="sk-..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" class="btn btn-ghost" id="toggleKey" aria-label="显示/隐藏">
+                显示
+              </button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="label">API Base URL</span>
+            <input
+              type="url"
+              id="apiBaseUrl"
+              name="apiBaseUrl"
+              placeholder="https://api.deepseek.com"
+            />
+            <span class="help">一般无需修改；兼容 OpenAI 格式的中转可改此处</span>
+          </label>
+
+          <label class="field">
+            <span class="label">模型</span>
+            <select id="model" name="model"></select>
+          </label>
+
+          <hr />
+
+          <h2>翻译偏好</h2>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="label">源语言</span>
+              <select id="sourceLang" name="sourceLang"></select>
+            </label>
+            <label class="field">
+              <span class="label">目标语言</span>
+              <select id="targetLang" name="targetLang"></select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="label">触发方式</span>
+            <select id="triggerMode" name="triggerMode">
+              <option value="icon">选中后显示翻译按钮（推荐）</option>
+              <option value="auto">选中后自动翻译</option>
+              <option value="hotkey">仅快捷键 / 右键菜单</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="label">Temperature <span id="tempVal">0.3</span></span>
+            <input type="range" id="temperature" name="temperature" min="0" max="1" step="0.1" />
+            <span class="help">越低越稳定；翻译建议 0.2–0.4</span>
+          </label>
+
+          <label class="field">
+            <span class="label">自定义 System Prompt（可选）</span>
+            <textarea
+              id="customPrompt"
+              name="customPrompt"
+              rows="5"
+              placeholder="留空则使用内置专业翻译提示词"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="testBtn">测试连接</button>
+            <button type="submit" class="btn btn-primary" id="saveBtn">保存设置</button>
+          </div>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+
+        <aside class="card side">
+          <h2>快捷操作</h2>
+          <ul class="list">
+            <li><kbd>Alt</kbd> + <kbd>T</kbd> 翻译当前选中</li>
+            <li>右键菜单 → AI 翻译</li>
+            <li><kbd>Esc</kbd> 关闭结果面板</li>
+          </ul>
+
+          <h2>Chrome 加载步骤</h2>
+          <ol class="steps">
+            <li>打开 <code>chrome://extensions</code></li>
+            <li>开启「开发者模式」</li>
+            <li>「加载已解压的扩展程序」</li>
+            <li>选择本项目根目录</li>
+          </ol>
+
+          <h2>隐私说明</h2>
+          <p class="muted">
+            选中文本会发送至你配置的 API 地址完成翻译。扩展不会将 Key 或文本上传到其他第三方服务器。
+          </p>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
